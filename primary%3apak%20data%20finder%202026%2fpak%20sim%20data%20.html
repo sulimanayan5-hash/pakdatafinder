@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Find by Ayan</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #0f172a;
+    color: white;
+}
+
+/* Start Screen */
+.start-screen {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg,#020617,#0f172a);
+}
+
+.start-screen h1 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.start-screen button {
+    padding: 12px 25px;
+    background: #22c55e;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* Main */
+.main {
+    display: none;
+}
+
+/* Header */
+.header {
+    background: #020617;
+    padding: 15px;
+    text-align: center;
+    font-size: 20px;
+}
+
+/* Search */
+.search-box {
+    text-align: center;
+    margin-top: 30px;
+}
+
+input {
+    width: 70%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+}
+
+button.search {
+    padding: 12px 20px;
+    margin-left: 10px;
+    background: #22c55e;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* iframe */
+iframe {
+    width: 100%;
+    height: 500px;
+    border: none;
+    margin-top: 20px;
+    display: none;
+}
+
+/* Loader */
+.loader {
+    display: none;
+    text-align: center;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- START SCREEN -->
+<div class="start-screen" id="start">
+    <h1>Welcome</h1>
+    <button onclick="startApp()">Click to Start</button>
+</div>
+
+<!-- MAIN -->
+<div class="main" id="main">
+
+    <div class="header">🔍 Data Find by Ayan</div>
+
+    <div class="search-box">
+        <input type="text" placeholder="Search Number...">
+        <button class="search" onclick="openTool()">Search</button>
+    </div>
+
+    <div class="loader" id="loading">Loading Data...</div>
+
+    <iframe id="viewer"></iframe>
+
+</div>
+
+<script>
+function startApp() {
+    document.getElementById("start").style.display = "none";
+    document.getElementById("main").style.display = "block";
+}
+
+function openTool() {
+    let iframe = document.getElementById("viewer");
+    let loader = document.getElementById("loading");
+
+    loader.style.display = "block";
+    iframe.style.display = "none";
+
+    iframe.src = "https://simownersdetail.pk/";
+
+    iframe.onload = function () {
+        loader.style.display = "none";
+        iframe.style.display = "block";
+    };
+
+    setTimeout(function () {
+        if (iframe.style.display === "none") {
+            loader.innerHTML = "Opening in new tab...";
+            window.open("https://simownersdetail.pk/", "_blank");
+        }
+    }, 4000);
+}
+</script>
+
+</body>
+</html>
